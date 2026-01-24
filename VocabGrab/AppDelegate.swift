@@ -40,6 +40,7 @@ class AppDelegate: NSObject, NSApplicationDelegate{
         item.isEnabled = false
         
         menu.addItem(NSMenuItem(title: "Open vocab folder", action: #selector(openFolder), keyEquivalent: "o"))
+        menu.addItem(NSMenuItem(title: "Export to CSV", action: #selector(exportToCSV), keyEquivalent: "e"))  
         menu.addItem(NSMenuItem(title: "Open Settings", action: #selector(openSettings), keyEquivalent: ","))
         menu.addItem(item)
         menu.addItem(NSMenuItem.separator())
