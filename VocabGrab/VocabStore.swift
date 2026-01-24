@@ -55,4 +55,37 @@ final class VocabStore {
             print("created new file:", fileURL.path)
         }
     }
+    
+    
+    func exportToCSV() -> URL? {
+        guard let content = try? String(contentsOf: fileURL, encoding: .utf8) else {
+            return nil
+        }
+        
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        
+        var csvLines = ["Word,Timestamp,Application"]
+        
+        content.components(separatedBy: "\n").forEach { line in
+            guard !line.isEmpty,
+                  let data = line.data(using: .utf8),
+                  let entry = try? decoder.decode(VocabEntry.self, from: data) else { return }
+            
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+            let dateString = dateFormatter.string(from: entry.timestamp)
+            
+            let bundleID = entry.bundleID ?? ""
+            csvLines.append("\"\(entry.word)\",\"\(dateString)\",\"\(bundleID)\"")
+        }
+        
+        let csvContent = csvLines.joined(separator: "\n")
+        let csvURL = folderURL.appendingPathComponent("vocab.csv")
+        
+        try? csvContent.write(to: csvURL, atomically: true, encoding: .utf8)
+        return csvURL
+    }
+    
+
 }

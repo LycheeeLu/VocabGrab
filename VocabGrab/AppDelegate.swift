@@ -63,4 +63,12 @@ class AppDelegate: NSObject, NSApplicationDelegate{
         NSApp.terminate(nil)
     }
     
+    
+    @objc private func exportToCSV() {
+        if let csvURL = VocabStore.shared.exportToCSV() {
+            NSWorkspace.shared.activateFileViewerSelecting([csvURL])
+            print("CSV exported to: \(csvURL.path)")
+        }
+    }
+    
 }
